@@ -399,3 +399,29 @@ html:not(.js) :is(.motion-control,.controls,.carousel-controls) { display: none;
 @media (prefers-reduced-motion: reduce) {
   .orb-scan { animation: none; }
 }
+
+
+@media (max-width: 700px) {
+  .hero {
+    grid-template-columns: [art-start] var(--gutter) [copy-start] minmax(0, 1fr) [copy-end] var(--gutter) [art-end];
+    padding-block: clamp(1.4rem, 6vw, 2.25rem) 1rem;
+  }
+  .hero-inner, .hero .slides, .hero .slide:not([hidden]) { display: contents !important; }
+  .hero .slide[hidden] { display: none !important; }
+  .hero .slide > *, .hero .carousel-controls { grid-column: copy; }
+  .hero .slide .eyebrow { grid-row: 1; margin-bottom: .55rem; }
+  .hero .slide :is(h1, h2) { grid-row: 2; margin: 0; }
+  .hero .hero-art {
+    grid-column: art;
+    grid-row: 3;
+    height: clamp(170px, 49vw, 290px);
+    margin-block: .4rem;
+    background: radial-gradient(ellipse at 50% 50%, var(--hero-halo), var(--hero-bg) 70%);
+  }
+  .hero .hero-art::after {
+    background: linear-gradient(0deg, var(--hero-bg), transparent 24%, transparent 78%, var(--hero-bg));
+  }
+  .hero .slide .lede { grid-row: 4; }
+  .hero .slide .actions { grid-row: 5; }
+  .hero .carousel-controls { grid-row: 6; }
+}
