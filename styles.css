@@ -428,23 +428,77 @@ html:not(.js) :is(.motion-control,.controls,.carousel-controls) { display: none;
   --accent: #c1f73c;
   --accent-text: #c1f73c;
   --accent-ink: #131b02;
+  --accent-edge: #749528;
+  --accent-panel: #182109;
+  --accent-glow: #435d12;
+  --accent-orb: radial-gradient(circle at 33% 25%, #526a22, #252f13 46%, #0b1006 76%);
 }
 :root[data-theme="light"] {
   --accent-text: #456500;
+  --accent-edge: #739630;
+  --accent-panel: #f0f8dc;
+  --accent-glow: #c8df87;
+  --accent-orb: radial-gradient(circle at 33% 25%, #fcffef, #e0eeae 48%, #94aa58 85%);
 }
-.hero {
-  --hero-accent: var(--accent-text);
-  --hero-ring: #c1f73c;
-}
-[data-theme="light"] .hero {
-  --hero-accent: var(--accent-text);
-  --hero-ring: #587925;
-}
-.hero .button:not(.outline) {
+nav .venture-link,
+nav .venture-link:hover,
+nav .venture-link[aria-current] {
   color: var(--accent-ink);
   background: var(--accent);
 }
+nav .venture-link:hover, nav .venture-link:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-edge);
+}
+.hero, [data-theme="light"] .hero {
+  --hero-accent: var(--accent-text);
+  --hero-ring: var(--accent-text);
+  --hero-halo: var(--accent-glow);
+  --orb-surface: var(--accent-orb);
+}
 .hero .dot[aria-pressed="true"]::before { background: var(--accent-text); }
+.button:not(.outline), .hero .button:not(.outline), .entertainment .button:not(.outline) {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
 .eyebrow, .hero .eyebrow, .motion-control { color: var(--accent-text); }
-.film-window { border-color: #789a29; }
+.medal-feature {
+  border-color: var(--accent-edge);
+  background: linear-gradient(150deg, var(--accent-panel), var(--panel) 75%);
+}
+.medal .coin {
+  color: var(--accent-ink);
+  background: linear-gradient(140deg, #f0ffbb, #c1f73c 48%, #91bb27 100%);
+}
+.medal:hover, .medal:focus-visible { border-color: var(--accent-edge); }
+.film-window {
+  background: #111608;
+  border-color: var(--accent-edge);
+}
+.film-window::before, .film-window::after {
+  background: repeating-linear-gradient(90deg, transparent 0 .38rem, #9fca47 .38rem 1.05rem, transparent 1.05rem 1.42rem);
+}
+.film-frame { background: radial-gradient(ellipse at 50% 0%, #334318, #161e0c 75%); }
+.film-frame:nth-child(3n + 1) {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.client-summary {
+  border-block-start: 3px solid var(--accent-edge);
+  background: linear-gradient(155deg, var(--accent-panel), var(--panel) 65%);
+}
+.closing {
+  border: 1px solid var(--accent-edge);
+  border-radius: 1rem;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  padding-inline: 1rem;
+  background: radial-gradient(ellipse at 50% 0%, var(--accent-panel), var(--panel) 78%);
+}
+.entertainment {
+  background: radial-gradient(ellipse at center, #293c10, #09090b 68%);
+}
+.entertainment::before {
+  border-color: #a5d54c99;
+  box-shadow: 0 0 60px #8fc83135;
+}
+.entertainment .eyebrow { color: #c1f73c; }
 .motion-paused .slide { animation: none; }
