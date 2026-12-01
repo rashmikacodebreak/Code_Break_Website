@@ -133,20 +133,8 @@
   document.querySelectorAll('[data-client-film]').forEach(film => {
     const track = film.querySelector('.film-track');
     track.append(track.firstElementChild.cloneNode(true));
-    const toggle = film.querySelector('[data-film-toggle]');
-    const updateMotion = () => {
-      const enabled = motionAllowed();
-      film.classList.toggle('film-animated', enabled);
-      toggle.hidden = !enabled;
-    };
-    toggle.addEventListener('click', () => {
-      const paused = film.classList.toggle('film-paused');
-      toggle.textContent = paused ? 'Resume film strip' : 'Pause film strip';
-    });
+    const updateMotion = () => film.classList.toggle('film-animated', !preference.matches);
     preference.addEventListener('change', updateMotion);
-    new MutationObserver(updateMotion).observe(document.documentElement, {
-      attributes: true, attributeFilter: ['class']
-    });
     updateMotion();
   });
 

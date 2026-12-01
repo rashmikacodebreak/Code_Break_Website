@@ -49,7 +49,6 @@ if (!readPreference('cb-intro', session) && !reducedMotion.matches) {
 const slides = Array.from(document.querySelectorAll('.slide'));
 const dots = Array.from(document.querySelectorAll('[data-slide]'));
 const heroArt = document.querySelector('.hero-art');
-const pause = document.querySelector('#pause');
 const bird = document.querySelector('.bird');
 const motionPaused = () => reducedMotion.matches || root.classList.contains('motion-paused');
 let active = 0;
@@ -66,7 +65,7 @@ function showSlide(index) {
 }
 function scheduleRotation(delay = 7000) {
   clearTimeout(rotation);
-  if (!pause || motionPaused() || document.hidden) return;
+  if (slides.length < 2 || motionPaused() || document.hidden) return;
   rotation = setTimeout(() => {
     if (!slides[active].contains(document.activeElement) && !document.querySelector('.hero').matches(':hover')) {
       showSlide((active + 1) % slides.length);
@@ -80,10 +79,6 @@ function setMotionControl() {
     button.hidden = reducedMotion.matches;
     button.textContent = userPaused ? 'Resume motion' : 'Pause motion';
   }
-  if (pause) {
-    pause.disabled = reducedMotion.matches;
-    pause.textContent = reducedMotion.matches ? 'Rotation off' : root.classList.contains('motion-paused') ? 'Resume rotation' : 'Pause rotation';
-  }
   scheduleRotation();
 }
 function toggleMotion() {
@@ -91,7 +86,6 @@ function toggleMotion() {
   savePreference('cb-motion', userPaused ? 'paused' : 'playing', local);
   setMotionControl();
 }
-if (pause) pause.addEventListener('click', toggleMotion);
 document.querySelectorAll('[data-motion]').forEach(button => button.addEventListener('click', toggleMotion));
 dots.forEach((dot, i) => dot.addEventListener('click', () => {
   showSlide(i);
