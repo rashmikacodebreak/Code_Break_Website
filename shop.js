@@ -5,6 +5,10 @@
   const count = document.querySelector('#tee-count');
   const order = document.querySelector('#tee-order');
   const heading = document.querySelector('#tee-cart-heading');
+  const subtotal = document.querySelector('#tee-subtotal');
+  const subtotalValue = document.querySelector('#tee-subtotal-value');
+  const teePrice = 4500;
+  const formatPrice = new Intl.NumberFormat('en-LK');
   const sizes = new Set(['S', 'M', 'L', 'XL', '2XL']);
   const orderUrl = 'https://wa.me/94742651023';
 
@@ -32,6 +36,8 @@
     }
     count.textContent = '(' + total + ')';
     status.textContent = [message, total ? total + (total === 1 ? ' tee in your cart.' : ' tees in your cart.') : 'Your cart is empty.'].filter(Boolean).join(' ');
+    subtotal.hidden = total === 0;
+    subtotalValue.textContent = 'Rs. ' + formatPrice.format(teePrice * total);
     order.hidden = total === 0;
     if (!total) {
       order.removeAttribute('href');
